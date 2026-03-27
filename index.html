@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethel's Campfire Cookie Sweepstakes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #1a0f00;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .container {
+    max-width: 780px;
+    width: 100%;
+  }
+
+  /* Main card */
+  .card {
+    background: linear-gradient(160deg, #fdf8f0 0%, #fef3e2 60%, #fde8c8 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+    position: relative;
+  }
+
+  /* Campfire glow effect at bottom */
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 200px;
+    background: radial-gradient(ellipse, rgba(255,120,30,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Hero section */
+  .hero {
+    background: linear-gradient(135deg, #2d1600 0%, #5c2800 40%, #8b3a00 100%);
+    padding: 36px 40px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(255,120,30,0.35) 0%, transparent 70%);
+  }
+
+  .flame-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .flame { font-size: 28px; animation: flicker 1.8s ease-in-out infinite; }
+  .flame:nth-child(2) { animation-delay: 0.3s; font-size: 36px; }
+  .flame:nth-child(3) { animation-delay: 0.6s; }
+
+  @keyframes flicker {
+    0%, 100% { transform: scaleY(1) rotate(-2deg); opacity: 1; }
+    50% { transform: scaleY(1.12) rotate(2deg); opacity: 0.85; }
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #f5c87a;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title span { color: #ffb347; }
+
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Body */
+  .body { padding: 32px 40px 36px; }
+
+  .prizes-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a06030;
+    margin-bottom: 20px;
+  }
+
+  /* Prize cards */
+  .prizes { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+
+  .prize-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1.5px solid #f0dfc0;
+    box-shadow: 0 2px 12px rgba(160,80,20,0.08);
+    transition: transform 0.2s;
+  }
+  .prize-card:hover { transform: translateY(-2px); }
+
+  .prize-card.grand {
+    background: linear-gradient(135deg, #fff9f0 0%, #fff3e0 100%);
+    border-color: #e8a040;
+    box-shadow: 0 4px 20px rgba(232,160,64,0.2);
+  }
+
+  .prize-badge {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    position: relative;
+  }
+  .prize-card.grand .prize-badge { background: linear-gradient(135deg, #f5c842, #e88a00); }
+  .prize-card.second .prize-badge { background: linear-gradient(135deg, #e8e8e8, #c0c0c0); }
+  .prize-card.third .prize-badge { background: linear-gradient(135deg, #f5e6cc, #d4956a); }
+
+  .prize-rank {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: inherit;
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #fff;
+    padding: 1px 6px;
+    border-radius: 99px;
+    border: 1px solid #f0dfc0;
+  }
+  .prize-card.grand .prize-rank { color: #c07800; border-color: #e8a040; }
+  .prize-card.second .prize-rank { color: #888; border-color: #ccc; }
+  .prize-card.third .prize-rank { color: #a06030; border-color: #dbb080; }
+
+  .prize-img {
+    flex-shrink: 0;
+    width: 90px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #f9f4ed;
+    border: 1px solid #eedfc0;
+  }
+
+  .prize-img-placeholder {
+    flex-shrink: 0;
+    width: 90px;
+    height: 80px;
+    border-radius: 10px;
+    background: #f9f4ed;
+    border: 1.5px dashed #d4a870;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    gap: 2px;
+  }
+  .prize-img-placeholder span { font-size: 10px; color: #b08050; font-weight: 500; }
+
+  .prize-info { flex: 1; }
+  .prize-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2d1600;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .prize-desc { font-size: 12px; color: #7a5030; line-height: 1.5; }
+  .prize-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: #c07800;
+    margin-top: 6px;
+  }
+  .prize-card.second .prize-value { color: #888; }
+  .prize-card.third .prize-value { color: #a06030; }
+
+  /* CTA section */
+  .cta-section {
+    background: linear-gradient(135deg, #5c2800 0%, #8b3a00 100%);
+    border-radius: 14px;
+    padding: 22px 28px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .cta-sub { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffb347, #e88a00);
+    color: #2d1600;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 32px;
+    border-radius: 99px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 16px rgba(232,138,0,0.4);
+  }
+
+  /* Footer */
+  .footer-text {
+    text-align: center;
+    font-size: 11px;
+    color: #b08050;
+    line-height: 1.6;
+  }
+  .footer-text strong { color: #7a5030; }
+
+  /* Responsive */
+  @media (max-width: 560px) {
+    .hero { padding: 24px 20px 20px; }
+    .hero-title { font-size: 28px; }
+    .body { padding: 20px 20px 24px; }
+    .prize-card { flex-wrap: wrap; }
+    .prize-img-placeholder { width: 60px; height: 54px; font-size: 18px; }
+    .prize-name { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="flame-row">
+        <span class="flame">🔥</span>
+        <span class="flame">🔥</span>
+        <span class="flame">🔥</span>
+      </div>
+      <div class="brand-name">Ethel's Baking Co.</div>
+      <h1 class="hero-title">Campfire Cookie<br><span>Sweepstakes</span></h1>
+      <div class="hero-sub">Win the ultimate outdoor experience</div>
+    </div>
+
+    <!-- Body -->
+    <div class="body">
+      <div class="prizes-label">🏕️ Prizes up for grabs</div>
+
+      <div class="prizes">
+
+        <!-- Grand Prize -->
+        <div class="prize-card grand">
+          <div class="prize-badge" style="position:relative;margin-top:10px;">
+            🥇
+            <span class="prize-rank">Grand Prize</span>
+          </div>
+          <!-- Replace src with actual Solo Stove Bonfire image -->
+          <div class="prize-img-placeholder">🔥<span>Product photo</span></div>
+          <div class="prize-info">
+            <div class="prize-name">Solo Stove Bonfire</div>
+            <div class="prize-desc">The iconic smokeless fire pit — 19.5" stainless steel, perfect for backyard campfires. Burns hotter, cleaner, and longer.</div>
+            <div class="prize-value">≈ $299 value</div>
+          </div>
+        </div>
+
+        <!-- 2nd Prize -->
+        <div class="prize-card second">
+          <div class="prize-badge" style="position:relative;margin-top:10px;">
+            🥈
+            <span class="prize-rank">2nd Place</span>
+          </div>
+          <!-- Replace src with actual Solo Stove Mesa image -->
+          <div class="prize-img-placeholder">🕯️<span>Product photo</span></div>
+          <div class="prize-info">
+            <div class="prize-name">Solo Stove Mesa</div>
+            <div class="prize-desc">The tabletop fire pit in stone white — a real flame for patios, balconies, and small outdoor spaces. Smokeless. Portable. Beautiful.</div>
+            <div class="prize-value">≈ $130 value</div>
+          </div>
+        </div>
+
+        <!-- 3rd Prize -->
+        <div class="prize-card third">
+          <div class="prize-badge" style="position:relative;margin-top:10px;">
+            🥉
+            <span class="prize-rank">3rd Place</span>
+          </div>
+          <!-- Replace src with actual Ethel's cookies image -->
+          <div class="prize-img-placeholder">🍪<span>Product photo</span></div>
+          <div class="prize-info">
+            <div class="prize-name">Ethel's Gluten-Free Campfire Cookies</div>
+            <div class="prize-desc">S'mores-inspired, handcrafted, certified gluten-free. The perfect fireside companion — sweet, gooey, and made with real ingredients.</div>
+            <div class="prize-value">Ethel's gift pack</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-section">
+        <div class="cta-title">How to Enter</div>
+        <div class="cta-sub">Purchase Ethel's Campfire Cookies and submit your receipt below to be entered automatically.</div>
+        <a href="#" class="cta-btn">Submit Your Receipt →</a>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-text">
+        <strong>No purchase necessary.</strong> Open to US residents 18+. Ends [DATE]. See full <a href="#" style="color:#a06030;">Official Rules</a>.<br>
+        Prizes not affiliated with or sponsored by Solo Stove.
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
